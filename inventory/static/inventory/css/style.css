@@ -1,0 +1,6 @@
+:Root{
+    --bg-body:hsla(60, 33%, 52%, 0.639);
+}
+body{
+    background: var(--bg-body);
+}
