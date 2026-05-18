@@ -4,29 +4,62 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{% block title %}{% endblock %}</title>
+    <title>{% block title %}Inventory Tracker{% endblock %}</title>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
     <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    
+    {% block extra_css %}{% endblock %}
 </head>
 <body>
 
-    <!-- 1. The Global Navbar -->
-    <nav class="navbar">
-        <div class="nav-container">
-            <a href="#" class="nav-logo">InvTracker</a>
-            <ul class="nav-links">
-                <li><a href="{% url 'dashboard' %}">Dashboard</a></li>
-                <li><a href="{% url 'products' %}">Products</a></li>
-                <li><a href="{% url 'suppliers' %}">Suppliers</a></li>
-                <li><a href="{% url 'stocks' %}">Stocks</a></li>
-                <li><a href="{% url 'sales' %}">Sales</a></li>
-                <li><a href="{% url 'categories' %}">Categories</a></li>
-                <li><a href="{% url 'users' %}">Users</a></li>
-            </ul>
-        </div>
+    <nav class="sidebar">
+        <a href="{% url 'dashboard' %}" class="sidebar-logo">
+            <i class="fas fa-box-open"></i> Inventory Tracker
+        </a>
+        
+        <ul class="sidebar-links">
+            <li class="{% if request.resolver_match.url_name == 'dashboard' %}active{% endif %}">
+                <a href="{% url 'dashboard' %}">
+                    <i class="fas fa-cog"></i> Dashboard
+                </a>
+            </li>
+            <li class="{% if request.resolver_match.url_name == 'products' %}active{% endif %}">
+                <a href="{% url 'products' %}">
+                    <i class="fas fa-th-large"></i> Products
+                </a>
+            </li>
+            <li class="{% if request.resolver_match.url_name == 'suppliers' %}active{% endif %}">
+                <a href="{% url 'suppliers' %}">
+                    <i class="fas fa-users"></i> Suppliers
+                </a>
+            </li>
+            <li class="{% if request.resolver_match.url_name == 'sales' %}active{% endif %}">
+                <a href="{% url 'sales' %}">
+                    <i class="fas fa-file-alt"></i> Sales
+                </a>
+            </li>
+            <li class="{% if request.resolver_match.url_name == 'categories' %}active{% endif %}">
+                <a href="{% url 'categories' %}">
+                    <i class="fas fa-tags"></i> Categories
+                </a>
+            </li>
+            <li class="{% if request.resolver_match.url_name == 'stocks' %}active{% endif %}">
+                <a href="{% url 'stocks' %}">
+                    <i class="fas fa-box"></i> Stocks
+                </a>
+            </li>
+            <li class="{% if request.resolver_match.url_name == 'users' %}active{% endif %}">
+                <a href="{% url 'users' %}">
+                    <i class="fas fa-users"></i> Users
+                </a>
+            </li>
+        </ul>
     </nav>
+
     <main class="main-content">
         {% block content %}
-        <!-- Individual page content will be injected here -->
         {% endblock %}
     </main>
 
