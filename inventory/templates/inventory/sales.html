@@ -1,14 +1,14 @@
-{% load static %}
-<html>
-<head>
-    <title>Inventory Tracker</title>
+{% extends 'base.html' %}
+{%load static%}
 
-    <link rel="stylesheet" href="{% static 'inventory/css/style.css' %}">
-</head>
-<body>
+{%block extra css%}
+<link rel="stylesheet" type="text/css" href="{% static 'css/sales.css' %}">
+{% endblock %}
+{% block title%}Sales{%endblock%}
+{%block content%}
 
-    <h1>Tracker Inventory System</h1>
+<h1> Welcome to the Sales Page</h1>
 
-    <script src="{% static 'inventory/js/script.js' %}"></script>
-</body>
-</html>
+
+
+{%endblock%}

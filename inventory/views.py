@@ -16,11 +16,11 @@ def sales(request):
     return render(request,"inventory/sales.html")
 
 
-def stock(request):
-    return render(request,"inventory/stock.html")
+def stocks(request):
+    return render(request,"inventory/stocks.html")
 
 def suppliers(request):
-    return render(request,"inventory/supplier.html")
+    return render(request,"inventory/suppliers.html")
 
 def users(request):
     return render(request,"inventory/users.html")
