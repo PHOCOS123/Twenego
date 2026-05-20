@@ -15,11 +15,18 @@
 <body>
 
     <nav class="sidebar">
+
+       
         <a href="{% url 'dashboard' %}" class="sidebar-logo">
             <i class="fas fa-box-open"></i> Inventory Tracker
         </a>
         
         <ul class="sidebar-links">
+             <li class="{% if request.resolver_match.url_name == 'register' %}active{% endif %}">
+                <a href="{% url 'register' %}">
+                    <i class="fas fa-user-plus"></i> Register
+                </a>
+            </li>
             <li class="{% if request.resolver_match.url_name == 'dashboard' %}active{% endif %}">
                 <a href="{% url 'dashboard' %}">
                     <i class="fas fa-cog"></i> Dashboard
@@ -55,6 +62,7 @@
                     <i class="fas fa-users"></i> Users
                 </a>
             </li>
+            
         </ul>
     </nav>
 

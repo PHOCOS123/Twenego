@@ -1,4 +1,7 @@
-from django.shortcuts import render
+from django.shortcuts import render,redirect
+from .forms import EmailLoginForm, inventory_reg
+from django.contrib.auth import login
+
 
 # Create your views here.
 def categories(request):
@@ -24,3 +27,32 @@ def suppliers(request):
 
 def users(request):
     return render(request,"inventory/users.html")
+
+
+def display_form(request):
+
+    if request.method == "POST":
+        form = inventory_reg(request.POST)
+
+        if form.is_valid():
+            form.save()
+            return redirect('login')
+
+    else:
+        form = inventory_reg()
+
+    return render(request, "inventory/register.html", {'form': form})
+
+def login_view(request):
+
+    form = EmailLoginForm()
+
+    if request.method == 'POST':
+        form = EmailLoginForm(request, data=request.POST)
+
+        if form.is_valid():
+            user = form.get_user()
+            login(request, user)
+            return redirect('dashboard')
+
+    return render(request, "inventory/login.html", {'form': form})
