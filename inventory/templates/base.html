@@ -62,6 +62,11 @@
                     <i class="fas fa-users"></i> Users
                 </a>
             </li>
+            <li class="{% if request.resolver_match.url_name == 'logout' %}active{% endif %}">
+                <a href="{% url 'logout' %}">
+                    <i class="fas fa-logout"></i> logout
+                </a>
+            </li>
             
         </ul>
     </nav>
