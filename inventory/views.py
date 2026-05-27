@@ -1,6 +1,6 @@
 from django.shortcuts import render,redirect
 from .forms import EmailLoginForm, inventory_reg
-from django.contrib.auth import login
+from django.contrib.auth import login,logout
 
 
 # Create your views here.
@@ -36,7 +36,7 @@ def display_form(request):
 
         if form.is_valid():
             form.save()
-            return redirect('login')
+            return redirect('dashboard')
 
     else:
         form = inventory_reg()
@@ -56,3 +56,8 @@ def login_view(request):
             return redirect('dashboard')
 
     return render(request, "inventory/login.html", {'form': form})
+
+
+def logout_view(request):
+    logout(request)
+    return redirect('login')
