@@ -21,22 +21,23 @@
 body {
     background-color: var(--bg-main);
     color: var(--text-primary);
-    display: flex; /* Keeps sidebar left, main content right */
+    display: flex;
     min-height: 100vh;
 }
 
-.sidebar {
+ .sidebar {
     width: var(--sidebar-width);
     background-color: var(--bg-sidebar);
     height: 100vh;
-    position: fixed; /* Stays fixed in place while content scrolls */
+    position: fixed;
     top: 0;
     left: 0;
     padding: 25px 15px;
     display: flex;
     flex-direction: column;
     border-right: 1px solid rgba(255, 255, 255, 0.05);
-}
+} 
+
 
 .sidebar-logo {
     display: flex;

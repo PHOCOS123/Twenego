@@ -26,3 +26,6 @@ class Sales(models.Model):
     
     def __str__(self):
         return f"{self.quantity} x {self.product.name} on {self.sale_date.strftime('%Y-%m-%d')}"
+    
+
+    
