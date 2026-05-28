@@ -1,7 +1,7 @@
 from django.shortcuts import render,redirect
 from .forms import EmailLoginForm, inventory_reg
 from django.contrib.auth import login,logout
-
+from .models import Products,Sales
 
 # Create your views here.
 def categories(request):
@@ -9,7 +9,11 @@ def categories(request):
 
 
 def dashboard(request):
-    return render(request,"inventory/dashboard.html")
+    products = Products.objects.all()
+    sales = Sales.objects.all()
+    
+    context = {'products':products, 'sales':sales}
+    return render(request,"inventory/dashboard.html",context)
 
 
 def products(request):
